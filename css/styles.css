@@ -1,0 +1,669 @@
+/* --- DESIGN SYSTEM & FOUNDATIONS --- */
+:root {
+    --color-bg: #FCFBFA;
+    /* Ultra soft pearl */
+    --color-surface: #FFFFFF;
+    --color-text: #191919;
+    /* Almost black */
+    --color-text-muted: #737373;
+    --color-accent: #9A8C81;
+    /* Taupe / Muted brown */
+    --color-accent-light: #DDD6CF;
+
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Outfit', sans-serif;
+
+    --space-s: clamp(1rem, 2vw, 1.5rem);
+    --space-m: clamp(2rem, 4vw, 3rem);
+    --space-l: clamp(4rem, 8vw, 6rem);
+    --space-xl: clamp(6rem, 12vw, 10rem);
+
+    --transition-smooth: 1s cubic-bezier(0.19, 1, 0.22, 1);
+    --transition-fast: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+
+    --radius-soft: 4px;
+}
+
+::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+    width: 100%;
+    /* Force body to 100% viewport width */
+    max-width: 100vw;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--space-m);
+}
+
+/* --- ANIMATIONS (Cinematic Reveals) --- */
+[data-animate] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+    will-change: opacity, transform;
+}
+
+[data-animate].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- NAVIGATION --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--space-s) var(--space-m);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    /* Ensure high z-index to stay above content */
+    background-color: var(--color-surface);
+    /* Solid background for visibility */
+    border-bottom: 1px solid var(--color-accent-light);
+    color: var(--color-text);
+    transition: padding var(--transition-fast), background-color var(--transition-fast);
+}
+
+/* Add a dark background option in case the white logo needs it, or invert the logo if it's white on white */
+.brand-logo {
+    height: 50px;
+    /* Even larger logo */
+    /* The user stated the logo is white on white background. To make a white logo visible on a white background, we invert it to black. */
+    /*filter: invert(1);*/
+    transition: transform var(--transition-fast);
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001;
+}
+
+.brand-logo:hover {
+    transform: translateY(-50%) scale(1.05);
+}
+
+/* Ensure the wrapper anchor doesn't collapse */
+.navbar>a:first-child {
+    display: inline-block;
+    height: 40px;
+    /* Keep the navbar structural height small */
+    width: 150px;
+    /* Match expected logo width roughly */
+    position: relative;
+    z-index: 1002;
+    /* Ensure logo is above the mobile menu */
+}
+
+.burger-menu {
+    display: none;
+    /* Hidden by default on desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1002;
+    /* Ensure burger is above the mobile menu */
+    position: relative;
+}
+
+.burger-line {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 5px auto;
+    background-color: var(--color-text);
+    transition: all var(--transition-fast);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    /* Prevent cutoff on smaller screens */
+    gap: var(--space-s);
+    justify-content: flex-end;
+}
+
+.nav-link {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+    padding: 0.5rem 0;
+    /* Larger touch target for mobile Safari/Firefox */
+    white-space: nowrap;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background-color: currentColor;
+    transition: width var(--transition-fast);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    min-height: 100vh;
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-m);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    text-align: center;
+    /* Center all text in hero */
+}
+
+.hero .container {
+    position: relative;
+    z-index: 10;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Center logo and text blocks */
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 7rem);
+    margin-bottom: var(--space-s);
+    line-height: 1;
+    /* Tighter line height to save space */
+    letter-spacing: -0.02em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centrally align the inline logo with the text */
+}
+
+.hero-inline-logo {
+    display: block;
+    height: clamp(100px, 15vw, 180px);
+    /* Significantly larger based on user feedback */
+    margin-bottom: var(--space-m);
+    /*filter: invert(1);*/
+    /* Invert to black on light background */
+    object-fit: contain;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 300;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+    max-width: 500px;
+    margin: 0 auto;
+    /* Ensure subtitle is centered */
+}
+
+.scroll-indicator {
+    position: relative;
+    margin-top: var(--space-l);
+    align-self: center;
+    /* Center the indicator */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    z-index: 15;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 60px;
+    background-color: var(--color-accent-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-line::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-text);
+    animation: scroll-down 2s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+}
+
+@keyframes scroll-down {
+    0% {
+        top: -100%;
+    }
+
+    50% {
+        top: 100%;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+/* --- SECTIONS COMMON --- */
+.section {
+    padding: var(--space-xl) 0;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: var(--space-m);
+}
+
+/* --- PLACEHOLDERS FOR IMAGES --- */
+.placeholder-wrapper {
+    position: relative;
+    width: 100%;
+    background-color: var(--color-accent-light);
+    overflow: hidden;
+}
+
+.placeholder-wrapper::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-surface);
+    white-space: pre-wrap;
+    text-align: center;
+    z-index: 2;
+}
+
+.placeholder-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-100%);
+    transition: transform var(--transition-smooth);
+}
+
+.placeholder-wrapper:hover::after {
+    transform: translateX(100%);
+}
+
+.ratio-portrait {
+    aspect-ratio: 3/4;
+}
+
+.ratio-landscape {
+    aspect-ratio: 16/9;
+}
+
+.ratio-square {
+    aspect-ratio: 1/1;
+}
+
+/* --- ABOUT BOUTIQUE --- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-l);
+    align-items: center;
+}
+
+.about-text p {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    /* Slightly smaller base for mobile */
+    color: var(--color-text-muted);
+    font-weight: 300;
+}
+
+/* --- GALLERY --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-m);
+    /* increased gap slightly for breathing room */
+}
+
+.gallery-grid .item-1 {
+    grid-column: 1 / 7;
+}
+
+.gallery-grid .item-2 {
+    grid-column: 7 / 13;
+    margin-top: var(--space-l);
+}
+
+.gallery-grid .item-3 {
+    grid-column: 3 / 11;
+    margin-top: var(--space-m);
+}
+
+/* --- CONTACT & HOURS --- */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-l);
+    background-color: var(--color-surface);
+    padding: var(--space-m);
+    /* Reduce padding on smaller screens by default, overridden on desktop if needed */
+    border-radius: var(--radius-soft);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.02);
+    /* Ensure word break to prevent long emails/numbers from stretching container on mobile */
+    word-break: break-word;
+}
+
+.info-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+}
+
+.info-block h3 {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-s);
+}
+
+.info-block p,
+.hours-list li {
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    /* Fluid font for details */
+    margin-bottom: 0.5rem;
+}
+
+.hours-list {
+    list-style: none;
+}
+
+.hours-list li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-accent-light);
+    padding-bottom: 0.5rem;
+}
+
+.hover-link {
+    position: relative;
+    display: inline-block;
+}
+
+.hover-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-fast);
+}
+
+.hover-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* --- FOOTER --- */
+.footer {
+    padding: var(--space-m);
+    padding-top: var(--space-xl);
+    background-color: var(--color-surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid var(--color-accent-light);
+}
+
+.footer-logo {
+    height: 70px;
+    /* Increased footer logo size */
+    margin-bottom: var(--space-m);
+    /*filter: invert(1);*/
+    /* If logo is white, invert to black for light footer */
+    object-fit: contain;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1400px;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.footer-links {
+    display: flex;
+    gap: var(--space-m);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* --- RESPONSIVENESS for all Browsers (Opera, Firefox, Safari, Mobile) --- */
+@media screen and (max-width: 768px) {
+
+    /* Base typography adjustments to fit narrow screens */
+    .section-title {
+        font-size: 2rem;
+        word-wrap: break-word;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 10vw, 3rem);
+        /* Ensure it scales down further on very small screens like 320px */
+        word-wrap: break-word;
+    }
+
+    .container {
+        padding: 0 1.25rem;
+        /* Ensure generous but fixed side padding on mobile */
+        max-width: 100vw;
+        overflow-x: hidden;
+    }
+
+    .navbar {
+        flex-direction: column;
+        /* Stack logo and links gracefully */
+        padding: 1rem;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .navbar>a:first-child {
+        width: 100%;
+        /* Take full width to center the absolute logo */
+        height: 60px;
+        /* Give it enough height to fit the logo so it doesn't overlap links */
+        display: flex;
+        justify-content: center;
+    }
+
+    .burger-menu {
+        display: block;
+        /* Show burger on mobile */
+        position: absolute;
+        top: 1.5rem;
+        right: 1.25rem;
+    }
+
+    /* Burger Animation States */
+    .burger-menu.active .burger-line:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .burger-menu.active .burger-line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .burger-menu.active .burger-line:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .brand-logo {
+        position: relative;
+        /* Remove absolute positioning on mobile */
+        top: auto;
+        transform: none;
+        height: 70px;
+        /* Slightly smaller on mobile but still prominent */
+    }
+
+    .brand-logo:hover {
+        transform: scale(1.05);
+        /* Reset hover transform to match new base */
+    }
+
+    .nav-links {
+        display: none;
+        /* Hide menu by default on mobile */
+        flex-direction: column;
+        /* Stack links vertically on mobile */
+        width: 100%;
+        gap: 0.5rem;
+        background-color: var(--color-surface);
+        padding-top: 1rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        margin-top: 1rem;
+    }
+
+    .nav-links.active {
+        display: flex;
+        /* Show menu when active */
+    }
+
+    .nav-link {
+        padding: 0.75rem 0;
+        display: block;
+        /* Ensure full width tap targets */
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-link:last-child {
+        border-bottom: none;
+    }
+
+    .hero {
+        padding-top: 160px;
+        /* Add extra padding to clear taller stacked navbar */
+        text-align: center;
+    }
+
+    .hero-inline-logo {
+        object-position: center center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-subtitle {
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .about-grid,
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        width: 100%;
+        /* Prevent grid blowout */
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        /* Force gallery items to single column */
+    }
+
+    .gallery-grid .item-1,
+    .gallery-grid .item-2,
+    .gallery-grid .item-3 {
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .hours-list li {
+        flex-direction: column;
+        /* Stack times under days on very small screens if necessary */
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .placeholder-wrapper[data-label] {
+        /* Reduce font size of placeholder text for mobile */
+        font-size: 0.7rem;
+    }
+
+    .scroll-indicator {
+        align-self: center;
+        margin-left: 0;
+    }
+}
